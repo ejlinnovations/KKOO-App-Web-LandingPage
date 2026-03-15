@@ -5,160 +5,321 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KKOO App | East Africa Marketplace</title>
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-
 </head>
 
 <body>
 
-    <header>
-
-        <div class="logo">
-            <img src="images/logo.png">
-            <h2>KKOO App</h2>
-        </div>
-
-        <nav>
+    <!-- NAV -->
+    <header class="navbar">
+        <div class="nav-logo">KKOO<span>.</span></div>
+        <nav class="nav-links">
             <a href="#features">Features</a>
             <a href="#categories">Categories</a>
+            <a href="#how">How It Works</a>
             <a href="#contact">Contact</a>
-            <button onclick="toggleLang()">EN / SW</button>
+            <button class="lang-btn" onclick="toggleLang()">EN / SW</button>
         </nav>
-
+        <a href="#contact" class="nav-cta">Sign Up</a>
     </header>
 
-
+    <!-- HERO -->
     <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
 
-        <h1 id="heroTitle">East Africa's Smart Marketplace</h1>
-
-        <p id="heroText">
-            Buy, sell and discover nearby deals with AI powered recommendations.
-        </p>
-
-        <div class="buttons">
-
-            <a class="btn">Download on App Store</a>
-            <a class="btn">Get it on Google Play</a>
-
+        <!-- Social sidebar -->
+        <div class="social-bar">
+            <a href="#" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" aria-label="Twitter/X">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </a>
+            <a href="#" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="#" aria-label="YouTube">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.97C18.88 4 12 4 12 4s-6.88 0-8.59.45A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.97C5.12 20 12 20 12 20s6.88 0 8.59-.45a2.78 2.78 0 0 0 1.95-1.97A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/></svg>
+            </a>
         </div>
 
-    </section>
+        <div class="hero-content">
+            <div class="hero-text">
+                <p class="hero-label">WELCOME TO KKOO</p>
+                <h1 id="heroTitle">East Africa's Smart Marketplace App.</h1>
+                <p id="heroText" class="hero-sub">
+                    Buy, sell and discover nearby deals with AI powered recommendations tailored for East Africa.
+                </p>
+                <div class="hero-btns">
+                    <a class="btn-primary" href="#">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+                        Download App
+                    </a>
+                    <a class="btn-ghost" href="#features">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M8 5v14l11-7z"/></svg>
+                        Watch Video
+                    </a>
+                </div>
+            </div>
 
-
-    <section id="features" class="section">
-
-        <h2>Marketplace Features</h2>
-
-        <div class="grid">
-
-            <div class="card">Local Buying & Selling</div>
-            <div class="card">AI Product Discovery</div>
-            <div class="card">Seller Social Profiles</div>
-            <div class="card">Secure Messaging</div>
-            <div class="card">Verified Sellers</div>
-            <div class="card">Location Based Search</div>
-
+            <div class="hero-phone">
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <div class="phone-topbar">
+                            <span class="phone-dot"></span>
+                            <span class="phone-dot"></span>
+                            <span class="phone-dot"></span>
+                        </div>
+                        <div class="phone-header-bar">KKOO Marketplace</div>
+                        <div class="phone-search">🔍 Search products...</div>
+                        <div class="phone-listing">
+                            <div class="listing-item">
+                                <div class="listing-img" style="background:#2d6a4f"></div>
+                                <div class="listing-info"><span>iPhone 13</span><small>KSh 85,000</small></div>
+                            </div>
+                            <div class="listing-item">
+                                <div class="listing-img" style="background:#1b4332"></div>
+                                <div class="listing-info"><span>Toyota Vitz</span><small>KSh 680,000</small></div>
+                            </div>
+                            <div class="listing-item">
+                                <div class="listing-img" style="background:#40916c"></div>
+                                <div class="listing-info"><span>3BR Apartment</span><small>KSh 45,000/mo</small></div>
+                            </div>
+                            <div class="phone-nearby">
+                                <span>📍 Nearby Deals</span>
+                                <span class="ai-badge">AI ✦</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-
     </section>
 
-
-    <section id="categories" class="section">
-
-        <h2>Marketplace Categories</h2>
-
-        <div class="grid">
-
-            <div class="card">Electronics</div>
-            <div class="card">Vehicles</div>
-            <div class="card">Real Estate</div>
-            <div class="card">Jobs</div>
-            <div class="card">Services</div>
-            <div class="card">Fashion</div>
-            <div class="card">Agriculture</div>
-            <div class="card">Home & Furniture</div>
-            <div class="card">Phones & Accessories</div>
-
+    <!-- ABOUT -->
+    <section class="about-section">
+        <div class="container about-grid">
+            <div class="about-text">
+                <p class="section-label">ABOUT OUR APP</p>
+                <h2>Built for East Africa. Powered by AI.</h2>
+                <p>KKOO App is developed by EJLI Innovations LLC, a technology company based in Columbus, Ohio focused on building digital platforms that connect communities and empower commerce across Africa.</p>
+                <p>Our platform uses cutting-edge AI to match buyers with the right sellers, regardless of location or language.</p>
+                <a href="#contact" class="btn-primary">Get Started</a>
+            </div>
+            <div class="about-stats">
+                <div class="stat-card">
+                    <h3>10K+</h3>
+                    <p>Active Sellers</p>
+                </div>
+                <div class="stat-card">
+                    <h3>50K+</h3>
+                    <p>Listings</p>
+                </div>
+                <div class="stat-card">
+                    <h3>5</h3>
+                    <p>Countries</p>
+                </div>
+                <div class="stat-card">
+                    <h3>AI</h3>
+                    <p>Powered Search</p>
+                </div>
+            </div>
         </div>
-
     </section>
 
-
-    <section class="section">
-
-        <h2>How KKOO Works</h2>
-
-        <ol class="steps">
-
-            <li>Create an account</li>
-            <li>Post items or browse listings</li>
-            <li>Connect social media</li>
-            <li>Chat with buyers and sellers</li>
-            <li>Discover nearby deals using AI</li>
-
-        </ol>
-
+    <!-- FEATURES -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <p class="section-label center">MARKETPLACE FEATURES</p>
+            <h2 class="center">Everything you need to buy &amp; sell</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-num">01</div>
+                    <h3>Local Buying &amp; Selling</h3>
+                    <p>Post and browse listings in your local area for fast, convenient transactions.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-num">02</div>
+                    <h3>AI Product Discovery</h3>
+                    <p>Our AI engine surfaces the most relevant products based on your habits and location.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-num">03</div>
+                    <h3>Seller Social Profiles</h3>
+                    <p>Sellers build trust with rich profiles, ratings, and social connections.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-num">04</div>
+                    <h3>Secure Messaging</h3>
+                    <p>Chat privately and safely with buyers and sellers right inside the app.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-num">05</div>
+                    <h3>Verified Sellers</h3>
+                    <p>Our verification process ensures you are dealing with trusted, genuine sellers.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-num">06</div>
+                    <h3>Location Based Search</h3>
+                    <p>Find products and services near you in seconds with GPS-powered search.</p>
+                </div>
+            </div>
+        </div>
     </section>
 
-
-    <section class="section">
-
-        <h2>AI Discovery</h2>
-
-        <p>
-            KKOO uses AI to recommend nearby products, trusted sellers, and services
-            based on your location to help users find the best deals faster.
-        </p>
-
+    <!-- CATEGORIES -->
+    <section id="categories" class="categories-section">
+        <div class="container">
+            <p class="section-label center">BROWSE BY CATEGORY</p>
+            <h2 class="center">Marketplace Categories</h2>
+            <div class="categories-grid">
+                <div class="cat-card">
+                    <div class="cat-icon">📱</div>
+                    <span>Electronics</span>
+                </div>
+                <div class="cat-card">
+                    <div class="cat-icon">🚗</div>
+                    <span>Vehicles</span>
+                </div>
+                <div class="cat-card">
+                    <div class="cat-icon">🏠</div>
+                    <span>Real Estate</span>
+                </div>
+                <div class="cat-card">
+                    <div class="cat-icon">💼</div>
+                    <span>Jobs</span>
+                </div>
+                <div class="cat-card">
+                    <div class="cat-icon">🛠️</div>
+                    <span>Services</span>
+                </div>
+                <div class="cat-card">
+                    <div class="cat-icon">👗</div>
+                    <span>Fashion</span>
+                </div>
+                <div class="cat-card">
+                    <div class="cat-icon">🌾</div>
+                    <span>Agriculture</span>
+                </div>
+                <div class="cat-card">
+                    <div class="cat-icon">🛋️</div>
+                    <span>Home &amp; Furniture</span>
+                </div>
+                <div class="cat-card">
+                    <div class="cat-icon">📲</div>
+                    <span>Phones &amp; Accessories</span>
+                </div>
+            </div>
+        </div>
     </section>
 
-
-    <section class="section">
-
-        <h2>About</h2>
-
-        <p>
-            KKOO App is developed by EJLI Innovations LLC, a technology company
-            based in Columbus, Ohio focused on building digital platforms that
-            connect communities and empower commerce across Africa.
-        </p>
-
+    <!-- HOW IT WORKS -->
+    <section id="how" class="how-section">
+        <div class="container">
+            <p class="section-label center">THE PROCESS</p>
+            <h2 class="center">How KKOO Works</h2>
+            <div class="steps-row">
+                <div class="step">
+                    <div class="step-circle">1</div>
+                    <h4>Create an Account</h4>
+                    <p>Sign up in seconds with your phone number or email.</p>
+                </div>
+                <div class="step-line"></div>
+                <div class="step">
+                    <div class="step-circle">2</div>
+                    <h4>Post or Browse</h4>
+                    <p>List items for sale or browse thousands of local listings.</p>
+                </div>
+                <div class="step-line"></div>
+                <div class="step">
+                    <div class="step-circle">3</div>
+                    <h4>Connect &amp; Chat</h4>
+                    <p>Message buyers and sellers securely within the app.</p>
+                </div>
+                <div class="step-line"></div>
+                <div class="step">
+                    <div class="step-circle">4</div>
+                    <h4>Discover with AI</h4>
+                    <p>Let our AI find the best nearby deals personalized for you.</p>
+                </div>
+            </div>
+        </div>
     </section>
 
-
-    <section id="contact" class="section">
-
-        <h2>Contact Us</h2>
-
-        <form>
-
-            <input type="text" placeholder="Name">
-
-            <input type="email" placeholder="Email">
-
-            <input type="text" placeholder="Subject">
-
-            <textarea placeholder="Message"></textarea>
-
-            <button type="submit">Send Message</button>
-
-        </form>
-
-        <p>Email: kkooapp@ejliinnovations.com</p>
-
+    <!-- AI DISCOVERY BANNER -->
+    <section class="ai-section">
+        <div class="container ai-inner">
+            <div class="ai-text">
+                <p class="section-label">AI DISCOVERY</p>
+                <h2>Smarter shopping, powered by AI</h2>
+                <p>KKOO uses AI to recommend nearby products, trusted sellers, and services based on your location to help users find the best deals faster.</p>
+                <a href="#contact" class="btn-primary">Try KKOO Free</a>
+            </div>
+            <div class="ai-visual">
+                <div class="ai-bubble">
+                    <span>📍</span>
+                    <div>
+                        <strong>Nearby Match Found</strong>
+                        <p>Samsung TV · 2.3km away · KSh 32,000</p>
+                    </div>
+                </div>
+                <div class="ai-bubble">
+                    <span>✦</span>
+                    <div>
+                        <strong>AI Recommendation</strong>
+                        <p>Based on your searches — 4 new listings</p>
+                    </div>
+                </div>
+                <div class="ai-bubble">
+                    <span>✅</span>
+                    <div>
+                        <strong>Verified Seller</strong>
+                        <p>TechHub Nairobi · 4.9 ★ · 230 sales</p>
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
 
+    <!-- CONTACT -->
+    <section id="contact" class="contact-section">
+        <div class="container contact-grid">
+            <div class="contact-info">
+                <p class="section-label">GET IN TOUCH</p>
+                <h2>Contact Us</h2>
+                <p>Have questions, ideas, or want to partner with us? We would love to hear from you.</p>
+                <p class="contact-email">📧 kkooapp@ejliinnovations.com</p>
+            </div>
+            <form class="contact-form">
+                <div class="form-row">
+                    <input type="text" placeholder="Your Name">
+                    <input type="email" placeholder="Your Email">
+                </div>
+                <input type="text" placeholder="Subject">
+                <textarea placeholder="Your message..." rows="5"></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </section>
 
-    <footer>
-
-        <p>© 2026 EJLI Innovations LLC</p>
-
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-logo">KKOO<span>.</span></div>
+            <p>© 2026 EJLI Innovations LLC. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#features">Features</a>
+                <a href="#categories">Categories</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
     </footer>
 
     <script src="script.js"></script>
 
 </body>
-
 </html>
