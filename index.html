@@ -15,13 +15,18 @@
 
     <!-- NAV -->
     <header class="navbar">
-        <div class="nav-logo">KKOO<span>.</span></div>
+        <div class="nav-logo">
+            <img src="images/kkoo-logo.png" alt="KKOO App" class="nav-logo-img">
+        </div>
         <nav class="nav-links">
             <a href="#features">Features</a>
             <a href="#categories">Categories</a>
             <a href="#how">How It Works</a>
             <a href="#contact">Contact</a>
-            <button class="lang-btn" onclick="toggleLang()">EN / SW</button>
+            <div class="lang-switcher">
+                <button class="lang-flag active" id="langEN" onclick="setLang('en')" title="English">🇺🇸 EN</button>
+                <button class="lang-flag" id="langSW" onclick="setLang('sw')" title="Swahili">🇹🇿 SW</button>
+            </div>
         </nav>
         <a href="#contact" class="nav-cta">Sign Up</a>
     </header>
@@ -59,42 +64,99 @@
                         <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
                         Download App
                     </a>
-                    <a class="btn-ghost" href="#features">
-                        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M8 5v14l11-7z"/></svg>
-                        Watch Video
-                    </a>
                 </div>
             </div>
 
             <div class="hero-phone">
-                <div class="phone-frame">
-                    <div class="phone-screen">
-                        <div class="phone-topbar">
-                            <span class="phone-dot"></span>
-                            <span class="phone-dot"></span>
-                            <span class="phone-dot"></span>
-                        </div>
-                        <div class="phone-header-bar">KKOO Marketplace</div>
-                        <div class="phone-search">🔍 Search products...</div>
-                        <div class="phone-listing">
-                            <div class="listing-item">
-                                <div class="listing-img" style="background:#2d6a4f"></div>
-                                <div class="listing-info"><span>iPhone 13</span><small>KSh 85,000</small></div>
-                            </div>
-                            <div class="listing-item">
-                                <div class="listing-img" style="background:#1b4332"></div>
-                                <div class="listing-info"><span>Toyota Vitz</span><small>KSh 680,000</small></div>
-                            </div>
-                            <div class="listing-item">
-                                <div class="listing-img" style="background:#40916c"></div>
-                                <div class="listing-info"><span>3BR Apartment</span><small>KSh 45,000/mo</small></div>
-                            </div>
-                            <div class="phone-nearby">
-                                <span>📍 Nearby Deals</span>
-                                <span class="ai-badge">AI ✦</span>
+                <div class="iphone-frame">
+                    <!-- iPhone notch -->
+                    <div class="iphone-notch">
+                        <div class="iphone-speaker"></div>
+                        <div class="iphone-camera"></div>
+                    </div>
+                    <!-- Status bar -->
+                    <div class="iphone-status">
+                        <span class="iphone-time">9:41</span>
+                        <div class="iphone-indicators">
+                            <svg viewBox="0 0 16 12" fill="currentColor" width="14"><rect x="0" y="4" width="3" height="8" rx="1"/><rect x="4.5" y="2.5" width="3" height="9.5" rx="1"/><rect x="9" y="0.5" width="3" height="11.5" rx="1"/><rect x="13.5" y="0" width="2.5" height="12" rx="1" opacity="0.3"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="14"><path d="M1.5 8.5a13 13 0 0 1 21 0M5 12a10 10 0 0 1 14 0M8.5 15.5a6 6 0 0 1 7 0M12 19h.01" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+                            <div class="iphone-battery">
+                                <div class="battery-fill"></div>
                             </div>
                         </div>
                     </div>
+                    <!-- App screen -->
+                    <div class="iphone-screen">
+                        <!-- App header -->
+                        <div class="app-header">
+                            <img src="images/kkoo-logo.png" alt="KKOO" class="app-logo">
+                            <span class="app-title">KKOO</span>
+                            <div class="app-header-icons">
+                                <span>🔔</span>
+                                <span>💬</span>
+                            </div>
+                        </div>
+                        <!-- Search bar -->
+                        <div class="app-search">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            <span>Tafuta bidhaa...</span>
+                        </div>
+                        <!-- Featured chip -->
+                        <div class="app-chips">
+                            <span class="chip active">Yote</span>
+                            <span class="chip">Simu</span>
+                            <span class="chip">Magari</span>
+                            <span class="chip">Nyumba</span>
+                        </div>
+                        <!-- Listings -->
+                        <div class="app-listings">
+                            <div class="app-listing">
+                                <div class="app-listing-img" style="background: linear-gradient(135deg,#1b4332,#40916c)">
+                                    <span style="font-size:1.1rem">📱</span>
+                                </div>
+                                <div class="app-listing-body">
+                                    <span class="app-listing-name">Samsung Galaxy S23</span>
+                                    <span class="app-listing-loc">📍 Kariakoo, Dar es Salaam</span>
+                                    <span class="app-listing-price">TSh 1,250,000</span>
+                                </div>
+                                <div class="app-listing-heart">♡</div>
+                            </div>
+                            <div class="app-listing">
+                                <div class="app-listing-img" style="background: linear-gradient(135deg,#0d3b24,#2d6a4f)">
+                                    <span style="font-size:1.1rem">🚗</span>
+                                </div>
+                                <div class="app-listing-body">
+                                    <span class="app-listing-name">Toyota Noah 2019</span>
+                                    <span class="app-listing-loc">📍 Mwanza</span>
+                                    <span class="app-listing-price">TSh 42,000,000</span>
+                                </div>
+                                <div class="app-listing-heart">♡</div>
+                            </div>
+                            <div class="app-listing">
+                                <div class="app-listing-img" style="background: linear-gradient(135deg,#155d3a,#52b788)">
+                                    <span style="font-size:1.1rem">🏠</span>
+                                </div>
+                                <div class="app-listing-body">
+                                    <span class="app-listing-name">Nyumba 3BR Mikocheni</span>
+                                    <span class="app-listing-loc">📍 Mikocheni, Dar es Salaam</span>
+                                    <span class="app-listing-price">TSh 900,000/mo</span>
+                                </div>
+                                <div class="app-listing-heart">♡</div>
+                            </div>
+                        </div>
+                        <!-- AI nearby bar -->
+                        <div class="app-ai-bar">
+                            <span class="app-ai-icon">✦</span>
+                            <span>AI imepata ofa 12 karibu nawe</span>
+                            <span class="app-ai-btn">Ona</span>
+                        </div>
+                    </div>
+                    <!-- Home indicator -->
+                    <div class="iphone-home-bar"></div>
+                    <!-- iPhone side buttons -->
+                    <div class="iphone-btn-vol-up"></div>
+                    <div class="iphone-btn-vol-down"></div>
+                    <div class="iphone-btn-power"></div>
                 </div>
             </div>
         </div>
@@ -447,7 +509,9 @@
     <!-- FOOTER -->
     <footer class="footer">
         <div class="container footer-inner">
-            <div class="footer-logo">KKOO<span>.</span></div>
+            <div class="footer-logo">
+                <img src="images/kkoo-logo.png" alt="KKOO" class="footer-logo-img">
+            </div>
             <p>© 2026 EJLI Innovations LLC. All rights reserved.</p>
             <div class="footer-links">
                 <a href="#features">Features</a>

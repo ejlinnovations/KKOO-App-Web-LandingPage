@@ -1,14 +1,28 @@
-let english = true;
+let currentLang = 'en';
+
+const translations = {
+    en: {
+        heroTitle: "East Africa's Smart Marketplace App.",
+        heroText: "Buy, sell and discover nearby deals with AI powered recommendations tailored for East Africa."
+    },
+    sw: {
+        heroTitle: "Soko Mahiri la Afrika Mashariki.",
+        heroText: "Nunua, uza na ugundue bidhaa karibu nawe kwa kutumia teknolojia ya AI iliyoundwa kwa Afrika Mashariki."
+    }
+};
+
+function setLang(lang) {
+    currentLang = lang;
+
+    document.getElementById("heroTitle").innerText = translations[lang].heroTitle;
+    document.getElementById("heroText").innerText = translations[lang].heroText;
+
+    document.getElementById("langEN").classList.toggle("active", lang === 'en');
+    document.getElementById("langSW").classList.toggle("active", lang === 'sw');
+}
 
 function toggleLang() {
-    if (english) {
-        document.getElementById("heroTitle").innerText = "Soko Mahiri la Afrika Mashariki.";
-        document.getElementById("heroText").innerText = "Nunua, uza na ugundue bidhaa karibu nawe kwa kutumia AI yenye nguvu.";
-    } else {
-        document.getElementById("heroTitle").innerText = "East Africa's Smart Marketplace App.";
-        document.getElementById("heroText").innerText = "Buy, sell and discover nearby deals with AI powered recommendations tailored for East Africa.";
-    }
-    english = !english;
+    setLang(currentLang === 'en' ? 'sw' : 'en');
 }
 
 const navbar = document.querySelector('.navbar');
